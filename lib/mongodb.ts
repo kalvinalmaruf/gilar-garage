@@ -1,32 +1,32 @@
 import { MongoClient, type Db } from "mongodb";
 
-const uri = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_DB || "gilar-garage";
-
-if (!uri) {
-  throw new Error("MONGODB_URI belum diatur di file .env.local");
-}
-
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
 
 const globalForMongo = globalThis as typeof globalThis & {
   _mongoClientPromise?: Promise<MongoClient>;
 };
 
-if (process.env.NODE_ENV === "development") {
-  if (!globalForMongo._mongoClientPromise) {
-    client = new MongoClient(uri);
-    globalForMongo._mongoClientPromise = client.connect();
+async function getMongoClient() {
+  const uri = process.env.MONGODB_URI;
+
+  if (!uri) {
+    throw new Error("MONGODB_URI belum diatur.");
   }
 
-  clientPromise = globalForMongo._mongoClientPromise;
-} else {
-  client = new MongoClient(uri);
-  clientPromise = client.connect();
+  if (process.env.NODE_ENV === "development") {
+    if (!globalForMongo._mongoClientPromise) {
+      const client = new MongoClient(uri);
+      globalForMongo._mongoClientPromise = client.connect();
+    }
+
+    return globalForMongo._mongoClientPromise;
+  }
+
+  const client = new MongoClient(uri);
+  return client.connect();
 }
 
 export async function getDatabase(): Promise<Db> {
-  const mongoClient = await clientPromise;
+  const mongoClient = await getMongoClient();
   return mongoClient.db(dbName);
 }
