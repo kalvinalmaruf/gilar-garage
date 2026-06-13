@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const footerLinks = [
   { label: "Beranda", href: "/" },
   { label: "Layanan", href: "/layanan" },
@@ -30,19 +32,17 @@ export default function Footer() {
               </h2>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-                Pilih layanan bengkel yang kamu butuhkan, lalu hubungi kami
-                melalui WhatsApp untuk konsultasi dan booking jadwal servis.
+                Pilih layanan bengkel yang kamu butuhkan, isi form booking, lalu
+                pesan akan diarahkan otomatis ke WhatsApp Gilar Garage.
               </p>
             </div>
 
-            <a
-              href="https://wa.me/6282250526055"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/booking"
               className="inline-flex w-full items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition hover:-translate-y-1 hover:bg-blue-500 sm:w-auto"
             >
-              Booking via WhatsApp
-            </a>
+              Booking servis
+            </Link>
           </div>
         </div>
 
@@ -78,14 +78,14 @@ export default function Footer() {
 
             <div className="mt-5 flex flex-col gap-3">
               {footerLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
                   href={link.href}
                   className="group flex w-fit items-center gap-2 text-sm text-slate-400 transition hover:text-blue-300"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-blue-500 opacity-60 transition group-hover:opacity-100" />
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
