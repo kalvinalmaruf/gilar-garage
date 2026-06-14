@@ -1,4 +1,24 @@
-export const serviceItems = [
+export type ServiceIconName =
+  | "wrench"
+  | "oil"
+  | "gauge"
+  | "brake"
+  | "battery"
+  | "electric";
+
+export type ServiceItem = {
+  id: number;
+  name: string;
+  slug: string;
+  category: string;
+  price: number;
+  description: string;
+  detail: string;
+  icon: ServiceIconName;
+  image: string;
+};
+
+export const serviceItems: ServiceItem[] = [
   {
     id: 1,
     name: "Servis Ringan",
@@ -9,7 +29,7 @@ export const serviceItems = [
       "Pemeriksaan dasar untuk menjaga performa motor tetap nyaman digunakan.",
     detail:
       "Servis ringan meliputi pengecekan kondisi mesin, busi, rantai, rem, tekanan ban, dan komponen dasar lainnya. Layanan ini cocok untuk perawatan rutin agar motor tetap aman dan nyaman digunakan setiap hari.",
-    icon: "🔧",
+    icon: "wrench",
     image: "/images/servis-ringan.jpg",
   },
   {
@@ -22,7 +42,7 @@ export const serviceItems = [
       "Penggantian oli mesin untuk menjaga mesin tetap halus dan tahan lama.",
     detail:
       "Ganti oli mesin membantu menjaga performa mesin agar tetap halus, tidak cepat panas, dan lebih awet. Layanan ini cocok dilakukan secara rutin sesuai jarak tempuh atau kondisi penggunaan motor.",
-    icon: "🛢️",
+    icon: "oil",
     image: "/images/ganti-oli.jpg",
   },
   {
@@ -35,7 +55,7 @@ export const serviceItems = [
       "Penyetelan dan pengecekan mesin agar tarikan motor lebih responsif.",
     detail:
       "Tune up motor berfokus pada penyetelan komponen mesin agar performa motor kembali optimal. Layanan ini cocok untuk motor yang mulai terasa berat, boros bahan bakar, atau kurang bertenaga.",
-    icon: "🏍️",
+    icon: "gauge",
     image: "/images/tune-up.jpg",
   },
   {
@@ -48,7 +68,7 @@ export const serviceItems = [
       "Pemeriksaan dan perawatan rem agar pengereman lebih aman dan pakem.",
     detail:
       "Servis rem meliputi pengecekan kampas rem, minyak rem, kabel rem, serta kondisi pengereman secara keseluruhan. Layanan ini penting untuk menjaga keamanan saat berkendara.",
-    icon: "🛞",
+    icon: "brake",
     image: "/images/servis-rem.jpg",
   },
   {
@@ -61,7 +81,7 @@ export const serviceItems = [
       "Penggantian aki motor untuk menjaga sistem kelistrikan tetap normal.",
     detail:
       "Ganti aki diperlukan jika motor sulit distarter, lampu redup, atau sistem kelistrikan tidak stabil. Kami membantu pengecekan kondisi aki dan pemasangan aki baru sesuai kebutuhan motor.",
-    icon: "🔋",
+    icon: "battery",
     image: "/images/ganti-aki.jpg",
   },
   {
@@ -74,7 +94,7 @@ export const serviceItems = [
       "Pengecekan lampu, starter, klakson, dan jalur kelistrikan motor.",
     detail:
       "Cek kelistrikan dilakukan untuk menemukan masalah pada lampu, starter, klakson, kabel, sekring, atau komponen listrik lainnya. Layanan ini cocok untuk motor yang mengalami gangguan listrik.",
-    icon: "⚡",
+    icon: "electric",
     image: "/images/kelistrikan.jpg",
   },
 ];

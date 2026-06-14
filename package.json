@@ -1,5 +1,5 @@
 {
-  "name": "warung-kalvin",
+  "name": "gilar-garage",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "lucide-react": "^1.18.0",
     "mongodb": "^7.3.0",
     "next": "16.2.9",
     "react": "19.2.4",
